@@ -17,7 +17,7 @@ LIB = 'library/observatories/index.html'
 DIRECTORY = 'observatories/index.html'
 REG = 'observatories/registry.json'
 TITLE = 'Harmonic Observatory'
-PREVIOUS_SHAS = {'67f942387030c02e7f4eb3243f810ac5d6abfcfa47057f8fd7ea3e8f24d6ba69', '9b6678eacce25be9961a4bbbd2111e3fafebcbbae67d3879c269015abebb9f14'}
+PREVIOUS_SHAS = {'8c79145ec37b4e4e021c319dea01971421b139811be5a5d0025393ac0ef00b0a', '67f942387030c02e7f4eb3243f810ac5d6abfcfa47057f8fd7ea3e8f24d6ba69', '9b6678eacce25be9961a4bbbd2111e3fafebcbbae67d3879c269015abebb9f14'}
 
 
 def insert(text, anchor, snippet):

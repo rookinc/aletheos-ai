@@ -17,6 +17,7 @@ LIB = 'library/observatories/index.html'
 DIRECTORY = 'observatories/index.html'
 REG = 'observatories/registry.json'
 TITLE = 'Harmonic Observatory'
+PREVIOUS_SHA = '9b6678eacce25be9961a4bbbd2111e3fafebcbbae67d3879c269015abebb9f14'
 
 
 def insert(text, anchor, snippet):
@@ -35,7 +36,9 @@ def install(root, html):
                proof_status='unclassified', physical_interpretation_status='unclassified',
                provenance=[], dependencies=[], certification=None)
     matches = [r for r in registry['instruments'] if r['id'] == SLUG]
-    if matches and matches != [row]:
+    if len(matches) == 1 and matches[0]['artifact_sha256'] == PREVIOUS_SHA:
+        matches[0]['artifact_sha256'] = row['artifact_sha256']
+    if matches and matches[0].get('artifact_sha256') != row['artifact_sha256'] or len(matches) > 1:
         raise ValueError('Conflicting harmonic registry record')
     if not matches:
         registry['instruments'].append(row)
@@ -46,7 +49,7 @@ def install(root, html):
     library = insert((root / LIB).read_text(), '<section><h2>Graphs and transport</h2><dl>',
                      f'<dt><a class="title" href="{URL}">{TITLE}</a></dt><dd>Hear two voices meet halfway around the circle of fifths and inspect the UFT4‑Ω field on their torus.</dd>')
     target = root / APP
-    if target.exists() and target.read_bytes() != html:
+    if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() not in {PREVIOUS_SHA, row['artifact_sha256']}:
         raise ValueError('An existing harmonic instrument differs from this release')
     updates = [(APP,html), (REG,(json.dumps(registry,ensure_ascii=False,indent=2)+'\n').encode()),
                (DIRECTORY,directory.encode()), (LIB,library.encode())]
